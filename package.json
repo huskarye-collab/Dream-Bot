@@ -1,9 +1,9 @@
 {
   "name":"dream-bot",
-  "version":"1.0.0",
-  "description":"Discord server management bot with automatic moderation",
+  "version":"1.2.0",
+  "description":"Discord management bot with web dashboard and automatic messages",
   "main":"index.js",
   "scripts":{"start":"node index.js","register":"node deploy-commands.js"},
   "engines":{"node":">=20.0.0"},
-  "dependencies":{"discord.js":"^14.19.3"}
+  "dependencies":{"discord.js":"^14.19.3","express":"^4.21.2","express-session":"^1.18.1"}
 }

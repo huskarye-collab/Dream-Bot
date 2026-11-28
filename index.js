@@ -28,7 +28,7 @@ client.on("guildMemberAdd",async m=>{const c=cfg(m.guild.id);if(!c.welcome)retur
 client.on("messageCreate",async m=>{
  if(!m.guild||m.author.bot)return;const c=cfg(m.guild.id);if(!c.automod)return;const text=m.content||"",low=text.toLowerCase();
  const word=c.words.find(w=>w&&low.includes(w.toLowerCase()));
- const invite=c.invites&&/(?:https?:\\/\\/)?(?:www\\.)?(?:discord\\.gg|discord(?:app)?\\.com\\/invite)\\/[a-z0-9-]+/i.test(text);
+ const invite=c.invites&&/(?:https?:\/\/)?(?:www\.)?(?:discord\.gg|discord(?:app)?\.com\/invite)\/[a-z0-9-]+/i.test(text);
  if(word||invite){try{await m.delete();await log(m.guild,"Auto-filter removed a message by "+m.author.tag+" ("+(word?"filtered word":"invite link")+").");}catch(e){console.error("Filter failed:",e.message);}return;}
  const now=Date.now(),key=m.guild.id+":"+m.author.id,arr=(recent.get(key)||[]).filter(t=>now-t<5000);arr.push(now);recent.set(key,arr);
  if(arr.length>=5){recent.delete(key);try{const member=await m.guild.members.fetch(m.author.id);if(member.moderatable){await member.timeout(60000,"Automatic anti-spam");await log(m.guild,"Auto anti-spam timed out "+m.author.tag+" for repeated messages.");}}catch(e){console.error("Anti-spam failed:",e.message);}return;}

@@ -1,31 +1,32 @@
 # Dream Bot
 
-Discord server management using one main slash command: \`/dream\`.
+Discord server management bot with a web dashboard and automatic event messages.
 
-## Commands
-- \`/dream help\` — feature guide
-- \`/dream setup\` — welcome channel, logs, automatic moderation and invite filter
-- \`/dream rules\` and \`/dream setrules\` — view/change server rules
-- \`/dream warn\`, \`/dream kick\`, \`/dream ban\`, \`/dream timeout\` — moderation
-- \`/dream clear\` — delete up to 100 recent messages
-- \`/dream filterword\` — manage automatic word filtering
+## One main command
+Use /dream:
+- help and dashboard
+- setup
+- welcome, goodbye, banmessage
+- mentionreply (optional bot mention response)
+- rules and setrules
+- warn, kick, ban, timeout, clear, filterword
 
 ## Automatic features
-- Welcome messages for new members after a welcome channel is configured
-- Anti-spam: five messages within five seconds triggers a short timeout
-- Mass-mention protection
-- Optional Discord invite-link filter
-- Custom word filter
-- Moderation logs after a log channel is configured
+- When Dream Bot joins a server, it posts a setup greeting in the system channel or a suitable text channel.
+- Welcome message when a member joins.
+- Goodbye message when a member leaves.
+- Ban announcement when a member is banned.
+- Optional reply when a user mentions Dream Bot.
+- Anti-spam, mass-mention protection, invite filtering and custom word filtering.
 
-## Railway setup
-1. Connect this repository to a Railway service.
-2. Add \`DISCORD_TOKEN\` and \`CLIENT_ID\` in Railway Variables. Optionally add \`GUILD_ID\` for instant test-server command updates.
-3. Deploy with \`npm start\`.
-4. Invite the bot with the \`bot\` and \`applications.commands\` scopes.
-5. Enable **Server Members Intent** and **Message Content Intent** in Discord Developer Portal.
-6. Give the bot View Channels, Send Messages, Read Message History, Manage Messages, Moderate Members, Kick Members and Ban Members. Put its role above members it should moderate.
+Message placeholders: {user}, {server}, {count}.
 
-Run \`/dream setup\` in your server to select welcome and log channels. Never put your bot token in GitHub or chat; add it only as a Railway variable.
+## Railway deployment
+1. Connect this repository to Railway. Start command: npm start.
+2. Add variables: DISCORD_TOKEN, CLIENT_ID, DISCORD_CLIENT_SECRET, SESSION_SECRET, BASE_URL. GUILD_ID is optional for fast command updates in one test server.
+3. In Discord Developer Portal OAuth2 settings, add redirect URL: BASE_URL/auth/callback.
+4. Enable Server Members Intent and Message Content Intent.
+5. Invite with bot and applications.commands scopes. Give the bot the permissions it needs.
+6. Redeploy and open BASE_URL, or use /dream dashboard.
 
-Settings are stored in \`dream-bot-data.json\`. Attach a Railway persistent volume if settings should survive redeployments.
+The dashboard uses Discord OAuth. Only users with Manage Server or Administrator permission can manage servers where the bot is installed. Settings are stored in dream-bot-data.json; attach a Railway persistent volume to preserve them between redeployments. Never put tokens or client secrets in GitHub or chat.
